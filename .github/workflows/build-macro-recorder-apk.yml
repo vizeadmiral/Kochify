@@ -28,6 +28,10 @@ jobs:
           command -v sdkmanager || true
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Configure alternative Maven mirrors
+        run: |
+          sed -i "s/mavenCentral()/maven { url 'https:\/\/maven.aliyun.com\/repository\/central' }/g" settings.gradle
+          sed -i "s/google()/maven { url 'https:\/\/maven.aliyun.com\/repository\/google' }/g" settings.gradle
       - name: Configure Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
