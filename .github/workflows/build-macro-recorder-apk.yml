@@ -32,6 +32,10 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Fix native Button API calls
+        run: |
+          sed -i '/setTextAllCaps(false);/d' app/src/main/java/de/makrorecorder/mobile/MainActivity.java
+          sed -i '/setTextAllCaps(false);/d' app/src/main/java/de/makrorecorder/mobile/MacroAccessibilityService.java
       - name: Build signed debug APK
         run: gradle :app:assembleDebug --no-daemon --stacktrace
       - name: Check APK and checksum
