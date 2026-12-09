@@ -22,10 +22,12 @@ jobs:
         run: |
           base64 -d macro-recorder-build/project.tgz.b64 | tar -xz
           test -f app/build.gradle
-      - name: Configure SDK
-        uses: android-actions/setup-android@v3
-      - name: Install Android packages
-        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Install Android packages from runner SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          command -v sdkmanager || true
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0'
       - name: Configure Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
